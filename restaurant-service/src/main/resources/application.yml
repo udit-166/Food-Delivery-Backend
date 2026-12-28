@@ -1,0 +1,33 @@
+server:
+  port: 8091 #The port of this particular service will run independently
+spring:
+  jpa:
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+# the local database connectivity configuration below
+  datasource:
+    url: jdbc:postgresql://localhost:5432/restaurant_service
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: Tuktuk@123		
+  data:
+    redis:
+      host: xyz
+      port: 123
+      username: default
+      password: 9VLDIfx1jZ0fiCPd
+
+  application:
+    name: RESTAURANT-SERVICE
+
+eureka:
+  instance:
+    prefer-ip-address: true
+
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:7084/eureka
